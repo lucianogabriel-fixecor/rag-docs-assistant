@@ -1,0 +1,15 @@
+{
+  "name": "rag-docs-assistant",
+  "image": "mcr.microsoft.com/devcontainers/java:1-21-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "postCreateCommand": "docker compose up -d db",
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": { "label": "RAG Docs Assistant", "onAutoForward": "openBrowser" }
+  },
+  "customizations": {
+    "vscode": { "extensions": ["vscjava.vscode-java-pack", "vmware.vscode-boot-dev-pack"] }
+  }
+}
