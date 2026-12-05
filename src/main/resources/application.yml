@@ -1,0 +1,30 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/rag}
+    username: ${DB_USER:rag}
+    password: ${DB_PASSWORD:rag}
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+  ai:
+    anthropic:
+      api-key: ${ANTHROPIC_API_KEY}
+      chat:
+        options:
+          model: ${CHAT_MODEL:claude-haiku-5-5}
+          max-tokens: 600
+          temperature: 0.2
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        dimensions: 384          # all-MiniLM-L6-v2
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+app:
+  upload-enabled: ${UPLOAD_ENABLED:true}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
